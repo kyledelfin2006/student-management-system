@@ -25,7 +25,6 @@ target/
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
 build/
@@ -40,3 +39,7 @@ build/
 
 ### Project Specific ###
 *.json
+data/
+dist/classes/
+dist/test-classes/
+dist/smoke/

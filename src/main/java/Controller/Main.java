@@ -1,26 +1,21 @@
 package Controller;
 
-import Manager.StudentManager;
-import Repository.StudentRepository;
-import UI.StudentManagementGUI;
-
-import javax.swing.*;
-import java.util.ArrayList;
+import UI.ClassRosterApp;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        StudentRepository repository = new StudentRepository("Students.json", new ArrayList<>());
-        StudentManager manager = new StudentManager(repository);
-
+        try { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); }
+        catch (Exception ignored) { }
         SwingUtilities.invokeLater(() -> {
-            StudentManagementGUI gui = new StudentManagementGUI(manager);
-            gui.setVisible(true);
+            ClassRosterApp app = new ClassRosterApp(args.length>0 && args[0].equals("--screenshots"));
+            if (args.length>0 && args[0].equals("--screenshots")) {
+                try { app.captureScreens(Path.of(args.length>1?args[1]:"screenshots")); }
+                catch (Exception e) { e.printStackTrace(); }
+                finally { app.dispose(); }
+            } else if (app.isReady()) app.setVisible(true);
         });
     }
 }
